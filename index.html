@@ -1,869 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Community Manager Portfolio - Building engaging communities, fostering brand loyalty, and creating meaningful connections at scale.">
-    <title>Gabo | Community Manager</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Gabriel Revelo — I connect brands with skilled creators to make video content that sells.">
+<title>Gabo — Content that sells</title>
 
-    <!-- Favicon: inline SVG (fast, single-file) + theme color -->
-    <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%[...]
-    <meta name="theme-color" content="#0b1220">
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg-dark: #000000;
-            --bg-section: #111827;
-            --bg-accent: #1F2937;
-            --gradient-purple: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
-            --gradient-blue: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            --gradient-orange: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-            --gradient-green: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
-            --text-primary: #ffffff;
-            --text-secondary: #9ca3af;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html {
-            scroll-behavior: smooth;
-        }
-        
-        body {
-            font-family: 'Roboto', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-primary);
-            overflow-x: hidden;
-        }
-        
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Inter', sans-serif;
-            font-weight: 700;
-        }
-        
-        /* Navbar Styles */
-        .navbar {
-            background: rgba(17, 24, 39, 0.95);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            transform: translateY(0);
-        }
-        
-        .navbar.scrolled {
-            background: rgba(17, 24, 39, 0.98);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-        }
-        
-        .navbar.hidden {
-            transform: translateY(-100%);
-            box-shadow: none;
-        }
-        
-        .navbar-brand {
-            font-size: 1.5rem;
-            font-weight: 900;
-            background: var(--gradient-purple);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .nav-link {
-            color: var(--text-primary) !important;
-            font-weight: 500;
-            margin: 0 1rem;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: var(--gradient-purple);
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-        
-        .nav-link:hover::after {
-            width: 80%;
-        }
-        
-        /* Hero Section */
-        .hero-section {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            background: var(--bg-dark);
-        }
-        
-        .hero-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-        
-        .hero-circle {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.3;
-            animation: float 8s ease-in-out infinite;
-        }
-        
-        .hero-circle-1 {
-            width: 300px;
-            height: 300px;
-            background: #667eea;
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-        
-        .hero-circle-2 {
-            width: 400px;
-            height: 400px;
-            background: #f093fb;
-            bottom: 20%;
-            right: 10%;
-            animation-delay: 2s;
-        }
-        
-        .hero-circle-3 {
-            width: 250px;
-            height: 250px;
-            background: #4facfe;
-            top: 50%;
-            right: 20%;
-            animation-delay: 4s;
-        }
-        
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0) scale(1);
-            }
-            50% {
-                transform: translateY(-30px) scale(1.1);
-            }
-        }
-        
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            padding: 2rem;
-        }
-        
-        .hero-logo {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 2rem;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease forwards;
-        }
-        
-        .hero-logo svg {
-            width: 100%;
-            height: 100%;
-        }
-        
-        .hero-title {
-            font-size: 4rem;
-            font-weight: 900;
-            margin-bottom: 1rem;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.2s forwards;
-        }
-        
-        .hero-role {
-            font-size: 2rem;
-            background: var(--gradient-blue);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1.5rem;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.4s forwards;
-        }
-        
-        .hero-tagline {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            max-width: 700px;
-            margin: 0 auto;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.6s forwards;
-        }
-        
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        /* Experience Section */
-        .experience-section {
-            padding: 6rem 0;
-            background: var(--bg-section);
-            position: relative;
-        }
-        
-        .section-title {
-            font-size: 3rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            background: var(--gradient-orange);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .experience-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 2rem;
-            height: 100%;
-            opacity: 0;
-            transform: translateY(50px);
-        }
-        
-        .experience-card.visible {
-            animation: slideInUp 0.6s ease forwards;
-        }
-        
-        @keyframes slideInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .experience-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-        
-        .experience-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            background: var(--gradient-blue);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .experience-title {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
-        }
-        
-        .experience-subtitle {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-            font-style: italic;
-        }
-        
-        .tech-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .tech-badge {
-            padding: 0.3rem 0.8rem;
-            background: var(--gradient-blue);
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-        
-        .experience-description {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        
-        .stats-section {
-            padding: 6rem 0;
-            background: var(--bg-accent);
-            position: relative;
-        }
-        
-        .stat-card {
-            text-align: center;
-            padding: 2rem;
-        }
-        
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 900;
-            background: var(--gradient-green);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.5rem;
-        }
-        
-        .stat-label {
-            font-size: 1rem;
-            color: var(--text-secondary);
-        }
-        
-        .skills-section {
-            padding: 6rem 0;
-            background: var(--bg-section);
-        }
-        
-        .skill-category {
-            margin-bottom: 3rem;
-        }
-        
-        .skill-category-title {
-            font-size: 1.5rem;
-            background: var(--gradient-purple);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1.5rem;
-        }
-        
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        
-        .skill-tag {
-            padding: 0.8rem 1.5rem;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 25px;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-        }
-        
-        .skill-tag:hover {
-            background: var(--gradient-orange);
-            border-color: transparent;
-            transform: translateY(-5px);
-        }
-        
-        /* Contact Section */
-        .contact-section {
-            padding: 4rem 0;
-            background: var(--bg-accent);
-            text-align: center;
-        }
-        
-        .contact-title {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            background: var(--gradient-green);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .social-icons {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-        
-        .social-icon {
-            color: var(--text-primary);
-            font-size: 2rem;
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-        
-        .social-icon:hover {
-            color: var(--text-primary);
-            animation: pulse 0.6s ease;
-            transform: scale(1.2);
-        }
-        
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.3);
-            }
-        }
-        
-        .cta-button {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            background: var(--gradient-purple);
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            margin-top: 1rem;
-        }
-        
-        .cta-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
-        }
-        
-        .copyright {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-top: 2rem;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2.5rem;
-            }
-            
-            .hero-role {
-                font-size: 1.5rem;
-            }
-            
-            .hero-tagline {
-                font-size: 1rem;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            .contact-title {
-                font-size: 2rem;
-            }
-            
-            .nav-link {
-                margin: 0.5rem 0;
-            }
-            
-            .stat-number {
-                font-size: 2.5rem;
-            }
-        }
-        
-        /* Loading animations */
-        img[loading="lazy"] {
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        img[loading="lazy"].loaded {
-            opacity: 1;
-        }
-    </style>
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%230B0B0C'/><circle cx='50' cy='50' r='14' fill='%23FF5A36'/></svg>">
+<meta name="theme-color" content="#0B0B0C">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0B0B0C;
+    --bg-alt:#131315;
+    --text:#F4F1EA;
+    --muted:#8A8A93;
+    --accent:#FF5A36;
+    --line:rgba(244,241,234,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.02em;}
+  a{color:inherit;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 1.5rem;}
+  .eyebrow{
+    font-size:0.75rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--muted);
+    display:flex;align-items:center;gap:0.5rem;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--accent);
+    animation:pulse 1.8s ease-in-out infinite;
+    flex-shrink:0;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+  /* Nav */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:10;
+    background:rgba(11,11,12,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;justify-content:space-between;align-items:center;
+    height:64px;
+  }
+  .brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;}
+  nav ul{list-style:none;display:flex;gap:2rem;}
+  nav a{font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);transition:color 0.2s;}
+  nav a:hover{color:var(--text);}
+
+  /* Hero */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding-top:64px;
+  }
+  .hero h1{
+    font-size:clamp(2.5rem,7vw,5rem);
+    margin:1rem 0 1.25rem;
+  }
+  .hero p{
+    font-size:1.05rem;
+    color:var(--muted);
+    max-width:520px;
+    margin-bottom:2.5rem;
+  }
+  /* Counter */
+  .counter{
+    display:flex;align-items:baseline;gap:0.75rem;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .counter .num{
+    font-size:2.25rem;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums;
+  }
+  .counter .label{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;}
+
+  /* Scrubber */
+  .scrubber{
+    margin-top:3rem;
+    position:relative;height:2px;background:var(--line);
+    max-width:520px;
+  }
+  .scrubber::before{
+    content:'';position:absolute;top:0;left:0;height:100%;
+    width:38%;background:var(--accent);
+  }
+  .scrubber .head{
+    position:absolute;top:50%;left:38%;
+    width:10px;height:10px;border-radius:50%;
+    background:var(--accent);
+    transform:translate(-50%,-50%);
+    animation:scrub 5s ease-in-out infinite;
+  }
+  @keyframes scrub{
+    0%,100%{left:38%;}
+    50%{left:82%;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .dot, .scrubber .head{animation:none;}
+  }
+
+  /* Sections */
+  section{padding:5rem 0;}
+  .section-head{margin-bottom:3rem;}
+  .section-head h2{font-size:2rem;margin-top:0.5rem;}
+  .divider{height:1px;background:var(--line);}
+
+  /* Approach */
+  .approach-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;
+  }
+  .approach-item{
+    border-top:1px solid var(--line);
+    padding-top:1.5rem;
+  }
+  .approach-item .idx{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--accent);font-weight:700;font-size:0.9rem;
+  }
+  .approach-item h3{font-size:1.15rem;margin:0.75rem 0 0.5rem;}
+  .approach-item p{color:var(--muted);font-size:0.9rem;}
+
+  /* Stats */
+  .stats-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;
+    text-align:center;
+  }
+  .stat-num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(2rem,5vw,3rem);font-weight:700;color:var(--text);
+  }
+  .stat-label{color:var(--muted);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;margin-top:0.5rem;}
+
+  /* Contact */
+  .contact{text-align:center;}
+  .contact h2{font-size:clamp(1.75rem,4vw,2.5rem);margin-bottom:1rem;}
+  .contact p{color:var(--muted);margin-bottom:2rem;}
+  .btn{
+    display:inline-flex;align-items:center;gap:0.6rem;
+    padding:0.9rem 1.8rem;
+    background:var(--accent);color:#0B0B0C;
+    border-radius:2px;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    text-decoration:none;font-size:0.95rem;
+    transition:transform 0.2s;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .icon-row{display:flex;justify-content:center;gap:1.5rem;margin-top:2rem;}
+  .icon-row a{color:var(--muted);transition:color 0.2s;}
+  .icon-row a:hover{color:var(--text);}
+  .icon-row svg{width:20px;height:20px;}
+  footer{
+    text-align:center;color:var(--muted);
+    font-size:0.75rem;padding:2rem 0;
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:720px){
+    .approach-grid,.stats-grid{grid-template-columns:1fr;}
+    nav ul{gap:1.25rem;}
+  }
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity 0.5s ease, transform 0.5s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-        <div class="container">
-            <a class="navbar-brand" href="#home" aria-label="Home">GR</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
-                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#home">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#experience">Experience</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#skills">Skills</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
-        <div class="hero-bg">
-            <div class="hero-circle hero-circle-1"></div>
-            <div class="hero-circle hero-circle-2"></div>
-            <div class="hero-circle hero-circle-3"></div>
-        </div>
-        <div class="hero-content">
-            <div class="hero-logo">
-                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-                            <stop offset="100%" style="stop-color:#f093fb;stop-opacity:1" />
-                        </linearGradient>
-                    </defs>
-                    <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logoGradient)" stroke-width="3"/>
-                    <text x="50" y="65" font-family="Inter, sans-serif" font-size="40" font-weight="900" 
-                          fill="url(#logoGradient)" text-anchor="middle">GR</text>
-                </svg>
-            </div>
-            <h1 class="hero-title">Gabriel Revelo</h1>
-            <p class="hero-role">Community Manager & Engagement Strategist</p>
-            <p class="hero-tagline">Building vibrant communities, fostering brand loyalty, and creating meaningful connections that drive growth and engagement at scale.</p>
-        </div>
-    </section>
+<nav>
+  <div class="wrap">
+    <div class="brand">Gabo</div>
+    <ul>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-    <!-- Experience Section -->
-    <section id="experience" class="experience-section">
-        <div class="container">
-            <h2 class="section-title">Key Achievements</h2>
-            <div class="row g-4">
-                <!-- Achievement 1 -->
-                <div class="col-12 col-md-6 col-lg-6">
-                    <div class="experience-card" data-delay="0">
-                        <i class="bi bi-people-fill experience-icon"></i>
-                        <h3 class="experience-title">Community Growth</h3>
-                        <p class="experience-subtitle">Built and scaled active communities</p>
-                        <div class="tech-badges">
-                            <span class="tech-badge">Discord</span>
-                            <span class="tech-badge">Slack</span>
-                            <span class="tech-badge">LinkedIn</span>
-                        </div>
-                        <p class="experience-description">
-                            Grew engaged communities from 500 to 50K+ members through strategic content, events, and meaningful member interactions. Developed comprehensive onboarding processes and co[...]
-                        </p>
-                    </div>
-                </div>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> Content Strategist</div>
+    <h1>Gabriel Revelo</h1>
+    <p>I team up with fluent, camera-ready creators to turn brands into videos people watch — and buy from.</p>
 
-                <!-- Achievement 2 -->
-                <div class="col-12 col-md-6 col-lg-6">
-                    <div class="experience-card" data-delay="100">
-                        <i class="bi bi-chat-dots-fill experience-icon"></i>
-                        <h3 class="experience-title">Engagement & Moderation</h3>
-                        <p class="experience-subtitle">Managed vibrant digital spaces</p>
-                        <div class="tech-badges">
-                            <span class="tech-badge">Content Moderation</span>
-                            <span class="tech-badge">Community Guidelines</span>
-                        </div>
-                        <p class="experience-description">
-                            Moderated diverse communities with 99.5% positive sentiment. Implemented conflict resolution strategies, enforced community standards, and created inclusive spaces that cel[...]
-                        </p>
-                    </div>
-                </div>
+    <div class="counter">
+      <span class="num" id="viewCount">0</span>
+      <span class="label">views on recent work</span>
+    </div>
 
-                <!-- Achievement 3 -->
-                <div class="col-12 col-md-6 col-lg-6">
-                    <div class="experience-card" data-delay="200">
-                        <i class="bi bi-calendar-event-fill experience-icon"></i>
-                        <h3 class="experience-title">Events & Experiences</h3>
-                        <p class="experience-subtitle">Crafted memorable community moments</p>
-                        <div class="tech-badges">
-                            <span class="tech-badge">Webinars</span>
-                            <span class="tech-badge">Meetups</span>
-                            <span class="tech-badge">Conferences</span>
-                        </div>
-                        <p class="experience-description">
-                            Organized 50+ virtual and in-person events with 1000+ concurrent attendees. From AMA sessions with industry leaders to networking mixers, each event strengthened community [...]
-                        </p>
-                    </div>
-                </div>
+    <div class="scrubber"><div class="head"></div></div>
+  </div>
+</section>
 
-                <!-- Achievement 4 -->
-                <div class="col-12 col-md-6 col-lg-6">
-                    <div class="experience-card" data-delay="100">
-                        <i class="bi bi-graph-up-arrow experience-icon"></i>
-                        <h3 class="experience-title">Analytics & Insights</h3>
-                        <p class="experience-subtitle">Data-driven community strategies</p>
-                        <div class="tech-badges">
-                            <span class="tech-badge">Metrics</span>
-                            <span class="tech-badge">Reporting</span>
-                            <span class="tech-badge">Analytics</span>
-                        </div>
-                        <p class="experience-description">
-                            Tracked KPIs including engagement rates, retention, and NPS. Created comprehensive monthly reports and dashboards that guided strategic decisions, resulting in 35% increase[...]
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="divider"></div>
 
-    <!-- Stats Section -->
-    <section class="stats-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 col-md-3">
-                    <div class="stat-card">
-                        <div class="stat-number">50K+</div>
-                        <div class="stat-label">Community Members</div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-3">
-                    <div class="stat-card">
-                        <div class="stat-number">99.5%</div>
-                        <div class="stat-label">Positive Sentiment</div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-3">
-                    <div class="stat-card">
-                        <div class="stat-number">50+</div>
-                        <div class="stat-label">Events Organized</div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-3">
-                    <div class="stat-card">
-                        <div class="stat-number">2.5x</div>
-                        <div class="stat-label">Engagement Growth</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Process</div>
+      <h2>How it works</h2>
+    </div>
+    <div class="approach-grid">
+      <div class="approach-item reveal">
+        <div class="idx">01</div>
+        <h3>Talent</h3>
+        <p>Skilled, fluent creators, matched to your brand.</p>
+      </div>
+      <div class="approach-item reveal">
+        <div class="idx">02</div>
+        <h3>Content</h3>
+        <p>Videos built to hold attention, not just views.</p>
+      </div>
+      <div class="approach-item reveal">
+        <div class="idx">03</div>
+        <h3>Results</h3>
+        <p>Real conversions, tracked and reported.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills-section">
-        <div class="container">
-            <h2 class="section-title">Core Competencies</h2>
-            
-            <div class="skill-category">
-                <h3 class="skill-category-title">Community Management</h3>
-                <div class="skill-tags">
-                    <div class="skill-tag">Community Strategy</div>
-                    <div class="skill-tag">Engagement Optimization</div>
-                    <div class="skill-tag">Member Retention</div>
-                    <div class="skill-tag">Conflict Resolution</div>
-                    <div class="skill-tag">Moderation & Safety</div>
-                    <div class="skill-tag">Onboarding Programs</div>
-                </div>
-            </div>
+<div class="divider"></div>
 
-            <div class="skill-category">
-                <h3 class="skill-category-title">Platforms & Tools</h3>
-                <div class="skill-tags">
-                    <div class="skill-tag">Discord</div>
-                    <div class="skill-tag">Slack</div>
-                    <div class="skill-tag">LinkedIn</div>
-                    <div class="skill-tag">Twitter/X</div>
-                    <div class="skill-tag">Telegram</div>
-                    <div class="skill-tag">Airtable</div>
-                    <div class="skill-tag">Google Analytics</div>
-                </div>
-            </div>
+<section id="results">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Track Record</div>
+      <h2>Numbers, not promises</h2>
+    </div>
+    <div class="stats-grid">
+      <div>
+        <div class="stat-num">10K+</div>
+        <div class="stat-label">Views per campaign</div>
+      </div>
+      <div>
+        <div class="stat-num">3x</div>
+        <div class="stat-label">Avg. conversion lift</div>
+      </div>
+      <div>
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Creators in network</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="skill-category">
-                <h3 class="skill-category-title">Content & Communication</h3>
-                <div class="skill-tags">
-                    <div class="skill-tag">Content Creation</div>
-                    <div class="skill-tag">Copywriting</div>
-                    <div class="skill-tag">Storytelling</div>
-                    <div class="skill-tag">Social Media Strategy</div>
-                    <div class="skill-tag">Brand Voice</div>
-                    <div class="skill-tag">Video Production</div>
-                </div>
-            </div>
+<div class="divider"></div>
 
-            <div class="skill-category">
-                <h3 class="skill-category-title">Event & Program Management</h3>
-                <div class="skill-tags">
-                    <div class="skill-tag">Webinar Hosting</div>
-                    <div class="skill-tag">Meetup Organization</div>
-                    <div class="skill-tag">Virtual Events</div>
-                    <div class="skill-tag">Conference Planning</div>
-                    <div class="skill-tag">Community Calls</div>
-                    <div class="skill-tag">Ambassador Programs</div>
-                </div>
-            </div>
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's make something that sells.</h2>
+    <p>Tell me about your brand — I'll bring the creators.</p>
+    <a href="mailto:revvgabb@gmail.com" class="btn">Get in touch</a>
+    <div class="icon-row">
+      <a href="mailto:revvgabb@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/gabriel-gabb-revelo-110153245" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 11-4-.002 2 2 0 014 .002zM7 8.48H3V21h4V8.48zM13.5 8.48H9.66V21h3.84v-6.28c0-1.66.31-3.27 2.38-3.27 2.04 0 2.06 1.9 2.06 3.38V21H21.9v-7.03c0-3.4-.73-6.02-4.71-6.02-1.91 0-3.19 1.05-3.71 2.04h-.05V8.48z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
 
-            <div class="skill-category">
-                <h3 class="skill-category-title">Analytics & Leadership</h3>
-                <div class="skill-tags">
-                    <div class="skill-tag">KPI Tracking</div>
-                    <div class="skill-tag">Data Analysis</div>
-                    <div class="skill-tag">Reporting & Dashboards</div>
-                    <div class="skill-tag">Team Leadership</div>
-                    <div class="skill-tag">Stakeholder Communication</div>
-                    <div class="skill-tag">Budget Management</div>
-                </div>
-            </div>
-        </div>
-    </section>
+<footer>&copy; 2026 Gabriel Revelo</footer>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <h2 class="contact-title">Let's Build Together</h2>
-            <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
-                Looking to grow a thriving community or transform your engagement strategy? I'd love to connect and explore how we can create something amazing together.
-            </p>
-            <div class="social-icons">
-                <a href="mailto:revvgabb@gmail.com" class="social-icon" aria-label="Email">
-                    <i class="bi bi-envelope-fill"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/gabriel-gabb-revelo-110153245" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
-                    <i class="bi bi-linkedin"></i>
-                </a>
-                <a href="https://discord.gg/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Discord">
-                    <i class="bi bi-discord"></i>
-                </a>
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Twitter">
-                    <i class="bi bi-twitter-x"></i>
-                </a>
-            </div>
-            <a href="mailto:revvgabb@gmail.com" class="cta-button">Get In Touch</a>
-            <p class="copyright">&copy; 2026 Gabo. All rights reserved.</p>
-        </div>
-    </section>
+<script>
+  // Animated view counter
+  const el = document.getElementById('viewCount');
+  const target = 48239;
+  let started = false;
+  function animateCount(){
+    if(started) return;
+    started = true;
+    const dur = 1600;
+    const t0 = performance.now();
+    function tick(now){
+      const p = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(eased * target).toLocaleString();
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    el.textContent = target.toLocaleString();
+  } else {
+    setTimeout(animateCount, 300);
+  }
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
-    
-    <script>
-        // Navbar scroll effect with hide on scroll down
-        const navbar = document.getElementById('mainNav');
-        let lastScrollTop = 0;
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:0.2});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 
-        window.addEventListener('scroll', () => {
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-            // Add scrolled class for styling
-            if (scrollTop > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-                navbar.classList.remove('hidden');
-                return;
-            }
-
-            // Hide navbar when scrolling down, show when scrolling up
-            if (scrollTop > lastScrollTop) {
-                // Scrolling down
-                navbar.classList.add('hidden');
-            } else {
-                // Scrolling up
-                navbar.classList.remove('hidden');
-            }
-
-            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-        });
-
-        // Parallax effect for hero
-        const heroCircles = document.querySelectorAll('.hero-circle');
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            heroCircles.forEach((circle, index) => {
-                const speed = 0.3 + (index * 0.1);
-                circle.style.transform = `translateY(${scrolled * speed}px)`;
-            });
-        });
-
-        // Intersection Observer for experience cards
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const delay = entry.target.dataset.delay || 0;
-                    setTimeout(() => {
-                        entry.target.classList.add('visible');
-                    }, delay);
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.experience-card').forEach(card => {
-            observer.observe(card);
-        });
-
-        // Lazy loading images
-        const images = document.querySelectorAll('img[loading="lazy"]');
-        const imageObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const img = entry.target;
-                    img.addEventListener('load', () => {
-                        img.classList.add('loaded');
-                    });
-                    if (img.complete) {
-                        img.classList.add('loaded');
-                    }
-                    imageObserver.unobserve(img);
-                }
-            });
-        });
-
-        images.forEach(img => imageObserver.observe(img));
-
-        // Smooth scroll with offset for fixed navbar
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    const navbarHeight = navbar.offsetHeight;
-                    const targetPosition = target.offsetTop - navbarHeight;
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                    
-                    // Close mobile menu if open
-                    const navbarCollapse = document.getElementById('navbarNav');
-                    if (navbarCollapse.classList.contains('show')) {
-                        const bsCollapse = new bootstrap.Collapse(navbarCollapse);
-                        bsCollapse.hide();
-                    }
-                }
-            });
-        });
-
-        // Add focus outline for accessibility
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Tab') {
-                document.body.classList.add('keyboard-nav');
-            }
-        });
-
-        document.addEventListener('mousedown', () => {
-            document.body.classList.remove('keyboard-nav');
-        });
-    </script>
 </body>
 </html>

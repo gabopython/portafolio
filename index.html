@@ -7,7 +7,7 @@
     <title>Gabo | Community Manager</title>
 
     <!-- Favicon: inline SVG (fast, single-file) + theme color -->
-    <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23667eea'/><stop offset='100' stop-color='%23f093fb'/></linearGradient></defs><circle cx='50' cy='50' r='45' fill='none' stroke='url(%23g)' stroke-width='3'/><text x='50' y='65' font-family='Inter' font-size='40' font-weight='900' fill='url(%23g)' text-anchor='middle'>GR</text></svg>">
+    <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%[...]
     <meta name="theme-color" content="#0b1220">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
@@ -57,11 +57,17 @@
             backdrop-filter: blur(10px);
             transition: all 0.3s ease;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transform: translateY(0);
         }
         
         .navbar.scrolled {
             background: rgba(17, 24, 39, 0.98);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .navbar.hidden {
+            transform: translateY(-100%);
+            box-shadow: none;
         }
         
         .navbar-brand {
@@ -558,7 +564,7 @@
                             <span class="tech-badge">LinkedIn</span>
                         </div>
                         <p class="experience-description">
-                            Grew engaged communities from 500 to 50K+ members through strategic content, events, and meaningful member interactions. Developed comprehensive onboarding processes and community guidelines that fostered a welcoming environment.
+                            Grew engaged communities from 500 to 50K+ members through strategic content, events, and meaningful member interactions. Developed comprehensive onboarding processes and co[...]
                         </p>
                     </div>
                 </div>
@@ -574,7 +580,7 @@
                             <span class="tech-badge">Community Guidelines</span>
                         </div>
                         <p class="experience-description">
-                            Moderated diverse communities with 99.5% positive sentiment. Implemented conflict resolution strategies, enforced community standards, and created inclusive spaces that celebrated member contributions and fostered psychological safety.
+                            Moderated diverse communities with 99.5% positive sentiment. Implemented conflict resolution strategies, enforced community standards, and created inclusive spaces that cel[...]
                         </p>
                     </div>
                 </div>
@@ -591,7 +597,7 @@
                             <span class="tech-badge">Conferences</span>
                         </div>
                         <p class="experience-description">
-                            Organized 50+ virtual and in-person events with 1000+ concurrent attendees. From AMA sessions with industry leaders to networking mixers, each event strengthened community bonds and provided tangible value to members.
+                            Organized 50+ virtual and in-person events with 1000+ concurrent attendees. From AMA sessions with industry leaders to networking mixers, each event strengthened community [...]
                         </p>
                     </div>
                 </div>
@@ -608,7 +614,7 @@
                             <span class="tech-badge">Analytics</span>
                         </div>
                         <p class="experience-description">
-                            Tracked KPIs including engagement rates, retention, and NPS. Created comprehensive monthly reports and dashboards that guided strategic decisions, resulting in 35% increase in community retention and 2.5x engagement growth.
+                            Tracked KPIs including engagement rates, retention, and NPS. Created comprehensive monthly reports and dashboards that guided strategic decisions, resulting in 35% increase[...]
                         </p>
                     </div>
                 </div>
@@ -746,14 +752,32 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
     
     <script>
-        // Navbar scroll effect
+        // Navbar scroll effect with hide on scroll down
         const navbar = document.getElementById('mainNav');
+        let lastScrollTop = 0;
+
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            // Add scrolled class for styling
+            if (scrollTop > 50) {
                 navbar.classList.add('scrolled');
             } else {
                 navbar.classList.remove('scrolled');
+                navbar.classList.remove('hidden');
+                return;
             }
+
+            // Hide navbar when scrolling down, show when scrolling up
+            if (scrollTop > lastScrollTop) {
+                // Scrolling down
+                navbar.classList.add('hidden');
+            } else {
+                // Scrolling up
+                navbar.classList.remove('hidden');
+            }
+
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
         });
 
         // Parallax effect for hero
